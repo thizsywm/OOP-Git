@@ -1,10 +1,16 @@
 class Car:
     def __init__(self, model):
         self.model = model
-        self.__mileage = 0 
+        self.__mileage = 0
+        self.is_moving = True   # สถานะการเคลื่อนที่
 
     def drive(self):
+        self.is_moving = True
         print(f"{self.model} is driving!")
+
+    def apply_brake(self):
+        self.is_moving = False
+        print("Slowdown ...")
 
     def read_mileage(self):
         print(f"This car has {self.__mileage} miles on it.")
@@ -14,7 +20,6 @@ class Car:
             self.__mileage = new_miles
         else:
             print("Error: You can't roll back mileage!")
-
 
     def make_sound(self):
         print("Beep Beep!")
@@ -28,7 +33,6 @@ class ElectricCar(Car):
     def charge(self):
         print(f"The {self.battery_size}kWh battery is charging...")
 
- 
     def make_sound(self):
         print("Silent Hum...")
 
@@ -36,19 +40,3 @@ class ElectricCar(Car):
 class Truck(Car):
     def make_sound(self):
         print("HONK HONK!")
-
-
-print("--- Testing Inheritance & Encapsulation ---")
-my_ev = ElectricCar("Tesla Model 3", 75)
-my_ev.drive()
-my_ev.charge()
-my_ev.update_mileage(150)
-my_ev.read_mileage()
-my_ev.update_mileage(100) 
-
-print("\n--- Testing Polymorphism ---")
-garage = [Car("Toyota"), ElectricCar("BYD", 60), Truck("Volvo")]
-
-for vehicle in garage:
-    print(f"{vehicle.model}: ", end="")
-    vehicle.make_sound()
